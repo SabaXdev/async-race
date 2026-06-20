@@ -1,0 +1,474 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --car-width: 80px;
+  --track-height: 56px;
+  --color-bg: #0f0f13;
+  --color-surface: #1a1a24;
+  --color-surface-2: #22222f;
+  --color-border: #2e2e3e;
+  --color-primary: #6c63ff;
+  --color-primary-hover: #5a52e0;
+  --color-danger: #ff4d4d;
+  --color-danger-hover: #e03e3e;
+  --color-success: #4caf50;
+  --color-text: #e8e8f0;
+  --color-text-muted: #7a7a99;
+  --radius: 8px;
+  --font: 'Segoe UI', system-ui, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  transition:
+    background 0.15s,
+    opacity 0.15s;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+input[type='text'],
+input[type='color'] {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+}
+
+input[type='color'] {
+  padding: 2px 4px;
+  width: 40px;
+  height: 32px;
+  cursor: pointer;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ── Layout ─────────────────────────────────────────── */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.view {
+  flex: 1;
+  padding: 24px 16px;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.view__title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--color-text);
+}
+
+/* ── Navigation ──────────────────────────────────────── */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 24px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.nav__logo {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--color-primary);
+  letter-spacing: 0.5px;
+}
+
+.nav__links {
+  display: flex;
+  gap: 4px;
+}
+
+.nav__link {
+  padding: 6px 16px;
+  border-radius: var(--radius);
+  color: var(--color-text-muted);
+  font-weight: 600;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.nav__link:hover {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.nav__link--active {
+  background: var(--color-surface-2);
+  color: var(--color-primary);
+}
+
+.nav__link--disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+/* ── Buttons ─────────────────────────────────────────── */
+.btn--primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+.btn--primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.btn--secondary {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+.btn--secondary:hover:not(:disabled) {
+  background: var(--color-border);
+}
+
+.btn--danger {
+  background: var(--color-danger);
+  color: #fff;
+}
+.btn--danger:hover:not(:disabled) {
+  background: var(--color-danger-hover);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+}
+.btn--ghost:hover:not(:disabled) {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+.btn--start {
+  background: var(--color-success);
+  color: #fff;
+  min-width: 32px;
+}
+.btn--stop {
+  background: var(--color-danger);
+  color: #fff;
+  min-width: 32px;
+}
+
+/* ── Car Form ────────────────────────────────────────── */
+.car-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.car-form__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.car-form__row input[type='text'] {
+  flex: 1;
+  min-width: 140px;
+}
+
+/* ── Race Controls ───────────────────────────────────── */
+.race-controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+/* ── Garage Section ──────────────────────────────────── */
+.garage-section__page {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-bottom: 12px;
+}
+
+.garage-section__empty {
+  color: var(--color-text-muted);
+  font-style: italic;
+  padding: 32px 0;
+  text-align: center;
+}
+
+.car-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ── Car Track ───────────────────────────────────────── */
+.car-track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  overflow: hidden;
+}
+
+.car-track__lane {
+  flex: 1;
+  min-width: 0;
+}
+
+.car-track__info {
+  margin-bottom: 4px;
+}
+
+.car-track__name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.car-track--broken {
+  border-color: var(--color-danger);
+}
+
+.car-track__broken {
+  margin-left: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-danger);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.car-track__road {
+  position: relative;
+  height: var(--track-height);
+  background: var(--color-surface-2);
+  border-radius: 4px;
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.car-track__car {
+  width: var(--car-width);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  position: absolute;
+  left: 0;
+}
+
+.car-track__finish {
+  position: absolute;
+  right: 4px;
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* ── Car Controls ────────────────────────────────────── */
+.car-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.car-controls__engine {
+  display: flex;
+  gap: 4px;
+}
+
+.car-controls__manage {
+  display: flex;
+  gap: 4px;
+}
+
+/* ── Pagination ──────────────────────────────────────── */
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  justify-content: center;
+}
+
+.pagination__info {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  min-width: 64px;
+  text-align: center;
+}
+
+/* ── Winners ─────────────────────────────────────────── */
+.winners-view__empty {
+  color: var(--color-text-muted);
+  font-style: italic;
+  padding: 32px 0;
+  text-align: center;
+}
+
+.winners-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 4px;
+}
+
+.winners-table__th {
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--color-surface);
+  border-bottom: 2px solid var(--color-border);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-text-muted);
+}
+
+.winners-table__th--sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.winners-table__th--sortable:hover {
+  color: var(--color-text);
+}
+
+.sort-indicator {
+  margin-left: 4px;
+  font-size: 11px;
+}
+
+.sort-indicator--inactive {
+  opacity: 0.4;
+}
+
+.winners-row td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.winners-row:hover td {
+  background: var(--color-surface);
+}
+
+.winners-row__name {
+  font-weight: 600;
+}
+
+.winners-row__time {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Winner Banner ───────────────────────────────────── */
+.winner-banner-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.winner-banner {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 40px 60px;
+  text-align: center;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+
+.winner-banner__title {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--color-primary);
+  margin-bottom: 12px;
+}
+
+.winner-banner__name {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--color-text);
+}
+
+.winner-banner__time {
+  font-size: 16px;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 28px;
+}
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 600px) {
+  .car-track {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .car-controls {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .car-controls__engine,
+  .car-controls__manage {
+    flex: 1;
+  }
+}
