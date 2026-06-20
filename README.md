@@ -1,6 +1,6 @@
 # Async Race
 
-**Score: 370/400** | **Deployment:** _deploy link to be added_
+**Score: 370/400** | **Deployment:** https://async-race-2026.netlify.app
 
 ## How to run
 
@@ -33,14 +33,14 @@ npm run ci:format    # Prettier check
 
 ## UI Deployment
 
-- [ ] Deployment Platform _(to be deployed)_
+- [x] Deployment Platform (Netlify)
 
 ## Requirements to Commits and Repository
 
 - [x] Commit guidelines compliance
 - [x] Checklist included in README.md
 - [x] Score calculation
-- [ ] UI Deployment link in README.md _(to be added after deploy)_
+- [x] UI Deployment link in README.md
 
 ## Basic Structure (80 points)
 
